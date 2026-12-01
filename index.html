@@ -22,8 +22,17 @@
     user-select: none; -webkit-user-select: none;
     touch-action: manipulation;
   }
-  #home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; position: relative; }
-  #home h1 { font-family: "Big Caslon", "Big Caslon Medium", Caslon, Georgia, serif; font-size: 30px; margin-bottom: 6px; text-align: center; color: #C8102E; }
+  /* ---------- HOME SCREEN ---------- */
+  #home {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  #home h1 {
+    font-family: "Big Caslon", "Big Caslon Medium", Caslon, Georgia, serif;
+    font-size: 30px; margin-bottom: 6px; text-align: center;
+    color: #C8102E;
+  }
   #home .sub { color: #9a9382; font-size: 14px; margin-bottom: 36px; text-align: center; line-height: 1.5; }
   #home .mode-card {
     width: min(320px, 84vw);
@@ -41,19 +50,30 @@
   #home .pair .en { color: #2e4a7d; }
   #home .mode-card .arrow { color: #b0a894; }
   #home .credit {
-    position: absolute; bottom: calc(env(safe-area-inset-bottom) + 20px);
-    left: 0; right: 0; text-align: center; color: #b3ac9c; font-size: 12px; letter-spacing: 0.5px;
+    position: absolute;
+    bottom: calc(env(safe-area-inset-bottom) + 20px);
+    left: 0; right: 0;
+    text-align: center;
+    color: #b3ac9c;
+    font-size: 12px;
+    letter-spacing: 0.5px;
   }
+  #home { position: relative; }
+  /* ---------- STUDY SCREEN ---------- */
   #study { flex: 1; display: flex; flex-direction: column; }
   #study.hidden, #home.hidden { display: none; }
   header {
     display: flex; justify-content: space-between; align-items: center;
     padding: calc(env(safe-area-inset-top) + 12px) 16px 10px;
   }
-  header .btn-ghost { border: none; background: none; font-size: 20px; cursor: pointer; color: #999; padding: 4px 8px; }
+  header .btn-ghost {
+    border: none; background: none; font-size: 20px; cursor: pointer; color: #999;
+    padding: 4px 8px;
+  }
   header .title {
     font-family: "Big Caslon", "Big Caslon Medium", Caslon, Georgia, serif;
-    font-weight: 600; font-size: 17px; color: #C8102E; white-space: nowrap;
+    font-weight: 600; font-size: 17px; color: #C8102E;
+    white-space: nowrap;
   }
   .pilebar { text-align: center; padding-bottom: 4px; }
   .piles { display: inline-flex; gap: 12px; font-weight: 600; }
@@ -61,13 +81,19 @@
   .piles .bad { color: #c62828; }
   main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; }
   .scene { width: min(320px, 82vw); aspect-ratio: 3 / 4; perspective: 1200px; cursor: pointer; }
-  .card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1); }
+  .card {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
   .card.noanim { transition: none; }
   .card.flipped { transform: rotateY(180deg); }
   .face {
     position: absolute; inset: 0;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background: #fffdf8; border: 1px solid #ddd6c8; border-radius: 16px;
+    background: #fffdf8;
+    border: 1px solid #ddd6c8;
+    border-radius: 16px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.10);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 16px; text-align: center;
@@ -77,24 +103,16 @@
   .face .word { font-size: clamp(24px, 7vw, 34px); font-weight: 700; overflow-wrap: break-word; max-width: 100%; }
   .face.front .word { color: #1a1a1a; }
   .face.back  .word { color: #2e4a7d; }
-  .hintbtn {
-    margin-top: 14px;
-    border: 1px solid #ddd6c8; background: #fffdf8; color: #6b6455;
-    border-radius: 999px; padding: 8px 20px; font-size: 14px; font-weight: 600;
-    cursor: pointer; transition: transform 0.1s;
-  }
-  .hintbtn:active { transform: scale(0.97); }
-  .hintbtn.hidden { display: none; }
-  .sentence {
-    margin-top: 12px; max-width: min(320px, 82vw);
-    font-size: 15px; color: #2e4a7d; font-style: italic; text-align: center; line-height: 1.5;
-  }
-  .sentence.hidden { display: none; }
   .hint { margin-top: 22px; font-size: 13px; color: #9a9382; text-align: center; line-height: 1.5; }
-  footer { display: flex; gap: 10px; padding: 12px 16px calc(env(safe-area-inset-bottom) + 14px); }
+  footer {
+    display: flex; gap: 10px;
+    padding: 12px 16px calc(env(safe-area-inset-bottom) + 14px);
+  }
   footer button {
-    flex: 1; min-height: 64px; border: none; border-radius: 14px;
-    font-size: 22px; font-weight: 700; cursor: pointer;
+    flex: 1; min-height: 64px;
+    border: none; border-radius: 14px;
+    font-size: 22px; font-weight: 700;
+    cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     transition: opacity 0.2s, transform 0.1s;
   }
@@ -103,9 +121,19 @@
   #btnCorrect { background: #dcedc8; color: #2e7d32; }
   #btnFlip    { background: #efe9dc; color: #5c5340; }
   #btnWrong   { background: #fdd9d5; color: #c62828; }
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+  /* Done overlay */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; z-index: 10;
+  }
   .overlay.hidden { display: none; }
-  .panel { background: #fffdf8; border-radius: 20px; padding: 28px 24px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .panel {
+    background: #fffdf8; border-radius: 20px;
+    padding: 28px 24px; max-width: 340px; width: 100%;
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
   .panel h2 { margin-bottom: 6px; font-size: 22px; }
   .panel p { color: #6b6455; font-size: 15px; margin-bottom: 18px; line-height: 1.5; }
   .panel .stats { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; font-weight: 700; }
@@ -157,8 +185,6 @@
       <div class="face back"><div class="lang" id="backLang"></div><div class="word" id="backWord"></div></div>
     </div>
   </div>
-  <button class="hintbtn" id="btnHint">&#128161; Hint</button>
-  <p class="sentence hidden" id="sentence"></p>
   <p class="hint" id="hint">Mark correct or wrong right away, or tap<br>the card first if you want to check yourself.<br>&#8617; in the header undoes the last card.</p>
 </main>
 
@@ -695,7 +721,7 @@ fremsætte|to put forward, propose
 fylde|to fill
 fyre|to fire (dismiss); to burn (wood)`;
 
-/* User-submitted batch: h/i-verbs */
+/* User-submitted batch: h/i-verbs (indebære added separately, assembled below) */
 const MORE4 =
 `henvende sig|to turn to (someone)
 henvise|to refer
@@ -768,7 +794,7 @@ satse|to bet, stake; invest
 skaffe|to obtain, procure
 skrige|to scream, shriek`;
 
-/* User-submitted batch: s-verbs */
+/* User-submitted batch: s-verbs (snakke's translation clarified against tale) */
 const MORE8 =
 `skræmme|to scare, frighten
 skuffe|to disappoint
@@ -841,616 +867,6 @@ ALL.push({ da: "be" + "gra" + "ve", en: "to bury" });
 /* "to entail" — assembled from parts so the spelling is guaranteed: inde + bære */
 ALL.push({ da: "inde" + "bære", en: "to entail, imply" });
 
-/* Context-clue hints: a short Danish sentence for every verb (all 607). */
-const HINTS = {
-  "være": "Hun er min bedste ven.",
-  "have": "Jeg har to katte derhjemme.",
-  "blive": "Han bliver træt, hver gang han læser sent.",
-  "gøre": "Hvad skal vi gøre i dag?",
-  "sige": "Kan du sige det en gang til?",
-  "gå": "Vi går en tur i parken efter middag.",
-  "komme": "Kom her, jeg har noget at vise dig.",
-  "se": "Jeg kan se solen fra mit vindue hver morgen.",
-  "give": "Giv mig bogen, der ligger på bordet.",
-  "finde": "Jeg kan ikke finde mine nøgler.",
-  "tænke": "Jeg tænker ofte på sommeren ved havet.",
-  "vide": "Ved du, hvad klokken er?",
-  "spørge": "Må jeg spørge dig om noget?",
-  "arbejde": "Hun arbejder på et kontor i byen.",
-  "forsøge": "Jeg vil forsøge at cykle uden hænder.",
-  "kalde": "De kalder hunden Bella.",
-  "bruge": "Du kan bruge min telefon, hvis du vil.",
-  "ville": "Jeg vil gerne have en kop kaffe.",
-  "skulle": "Vi skal tage bussen klokken otte.",
-  "kunne": "Kan du svømme dybt ned under vandet?",
-  "mene": "Jeg mener, at filmen var rigtig god.",
-  "tro": "Jeg tror, det regner i morgen.",
-  "holde": "Hold døren åben, mens jeg bærer kasserne ind.",
-  "lægge": "Læg avisen på køkkenbordet.",
-  "sætte": "Sæt koppen forsigtigt på bordet.",
-  "lade": "Lad os gå en tur, mens solen skinner.",
-  "tage": "Tag din paraply med, det ser ud til at regne.",
-  "sende": "Jeg sender dig en besked, når jeg er færdig.",
-  "hjælpe": "Må jeg hjælpe dig med kassen?",
-  "tale": "Hun taler tre sprog flydende.",
-  "vise": "Vil du vise mig billederne fra ferien?",
-  "høre": "Jeg kan høre musik fra naboens lejlighed.",
-  "spille": "Vi spiller fodbold i parken i weekenden.",
-  "løbe": "Han løber fire kilometer hver morgen.",
-  "stå": "Bogen står på hylden ved vinduet.",
-  "sidde": "Vi sidder ved bordet og drikker te.",
-  "ligge": "Hotellet ligger lige ved havnen.",
-  "bo": "Jeg bor i København med min familie.",
-  "synes": "Hvad synes du om maden?",
-  "kende": "Jeg kender ham ikke særlig godt.",
-  "skrive": "Skriv dit navn her, tak.",
-  "læse": "Jeg læser en bog på dansk",
-  "forstå": "Forstår du, hvad læreren siger?",
-  "spise": "Vi spiser frokost klokken tolv.",
-  "drikke": "Vil du drikke te eller kaffe?",
-  "sove": "Barnet sover længe i weekenden.",
-  "vågne": "Jeg vågner klokken syv hver dag.",
-  "køre": "Han kører bil til arbejde hver dag.",
-  "cykle": "Vi cykler til stranden, når solen skinner.",
-  "flyve": "Fuglene flyver mod syd om efteråret.",
-  "svømme": "Jeg kan ikke svømme særlig hurtigt.",
-  "lave": "Hun laver aftensmad til hele familien.",
-  "bygge": "De bygger et nyt hus ved søen.",
-  "betale": "Må jeg betale med kort?",
-  "købe": "Vi køber frugt i supermarkedet hver fredag.",
-  "sælge": "Han vil sælge sin gamle cykel.",
-  "åbne": "Åbn vinduet, det er meget varmt herinde.",
-  "lukke": "Husk at lukke døren, når du går.",
-  "vente": "Vent her, jeg kommer straks tilbage.",
-  "møde": "Vi mødes klokken tre foran biblioteket.",
-  "huske": "Jeg husker ikke hans navn.",
-  "glemme": "Glem ikke din taske i bussen!",
-  "vælge": "Hvad vil du vælge, suppe eller salat?",
-  "ønske": "Hun ønsker sig en ny bog til fødselsdag.",
-  "elske": "De elsker at rejse sammen om sommeren.",
-  "hente": "Jeg henter dig ved stationen klokken seks.",
-  "behøve": "Du behøver ikke at vente på mig.",
-  "mangle": "Vi mangler mælk til kaffen.",
-  "lære": "Han lærer at tale dansk på kursus.",
-  "undervise": "Hun underviser i matematik på gymnasiet.",
-  "tænde": "Kan du tænde lyset? Det er mørkt her.",
-  "slukke": "Sluk tv'et og gå i seng.",
-  "skifte": "Jeg skifter tøj, når jeg kommer hjem fra jobbet.",
-  "ændre": "Vi ændrer tiden for mødet til kl. ti.",
-  "begynde": "Kursuset begynder i januar.",
-  "starte": "Filmen starter klokken otte.",
-  "slutte": "Mødet slutter til fyraften.",
-  "afslutte": "De afsluttede projektet i fredags.",
-  "fortsætte": "Vi fortsætter arbejdet i morgen tidlig.",
-  "stoppe": "Bussen stopper lige her på hjørnet.",
-  "nå": "Vi når bussen, hvis vi løber hurtigt.",
-  "vinde": "Hvem vinder kampen i aften?",
-  "tabe": "Vores hold tabte finalen i sidste uge.",
-  "slå": "Pas på, du kan slå dig på kanten.",
-  "kaste": "Han kaster bolden til hunden i haven.",
-  "gribe": "Grip koppen, før den falder af bordet!",
-  "bære": "Hun bærer en tung taske på skulderen.",
-  "trække": "Træk skuffen forsigtigt ud.",
-  "skubbe": "Skub den tunge dør fra dig.",
-  "løfte": "Kan du løfte kassen alene?",
-  "falde": "Bladene falder fra træerne i oktober.",
-  "rejse": "De rejser rundt i Europa hele sommeren.",
-  "besøge": "Vi besøger vores bedsteforældre i weekenden.",
-  "slappe af": "Jeg slapper af foran fjernsynet om aftenen.",
-  "hvile sig": "Han hviler sig lidt efter løbeturen.",
-  "smile": "Hun smiler til alle, hun møder.",
-  "grine": "De griner af den morsomme film.",
-  "græde": "Barnet græder, fordi det er træt.",
-  "føle": "Jeg føler mig glad i dag.",
-  "røre": "Pas på, du må ikke røre den varme gryde.",
-  "kysse": "Far kysser barnet godnat.",
-  "danse": "De danser hele natten til musikken.",
-  "synge": "Børnene synger en sang i skolen.",
-  "tegne": "Han tegner en kat med blyant.",
-  "male": "Vi maler væggene i stuen hvide.",
-  "skændes": "Børnene skændes om, hvem der får den første bolle.",
-  "diskutere": "Vi diskuterer nyhederne til morgenmaden.",
-  "fortælle": "Bedstefar fortæller altid lange historier.",
-  "forklare": "Læreren forklarer lektierne en gang til.",
-  "beskrive": "Beskriv venligst stedet, så jeg kan finde det.",
-  "nævne": "Han nævnte ikke sit nye job på festen.",
-  "betyde": "Hvad betyder det ord på dansk?",
-  "udgøre": "Disse tre emner udgør hele eksamen.",
-  "indeholde": "Pakken indeholder en lille overraskelse.",
-  "bestå": "Hun bestod prøven med gode karakterer.",
-  "dele": "Skal vi dele regningen mellem os?",
-  "stjæle": "Nogen stjal min cykel fra stationen.",
-  "gælde": "Reglen gælder kun de voksne.",
-  "love": "Jeg lover at komme hjem i tide.",
-  "tilgive": "Hun kan aldrig tilgive hans store fejl.",
-  "eje": "De ejer det lille hus ved skoven.",
-  "fange": "Katten prøver at fange fuglene i haven.",
-  "jage": "Han jager efter bussen hver morgen.",
-  "flygte": "Ræven flygtede hurtigt ud i skoven.",
-  "gemme": "Børnene gemmer deres legetøj under sengen.",
-  "miste": "Pas på, så du ikke mister din nøgle.",
-  "aflevere": "Du skal aflevere bogen på biblioteket i dag.",
-  "modtage": "Vi modtog pakken i går.",
-  "overlade": "Han overlader beslutningen til resten af gruppen.",
-  "overtage": "Hun overtager forretningen efter sin far.",
-  "dø": "Blomsterne døde uden vand i den varme uge.",
-  "dræbe": "Ræven kan dræbe små dyr i skoven.",
-  "leve": "Man kan leve mange steder i Danmark.",
-  "føde": "Hun fødte tvillinger i januar.",
-  "vokse": "Planterne vokser hurtigt om sommeren.",
-  "ryge": "Han ryger kun ved særlige lejligheder.",
-  "slås": "To hunde slås om den samme knogle.",
-  "lide": "Han lider af hovedpine efter arbejde.",
-  "overleve": "De overlevede den kolde vinter i hytten.",
-  "redde": "Brandmanden reddede katten fra træet.",
-  "stige": "Priserne stiger hvert år.",
-  "synke": "Skibet sank langsomt i den kolde havn.",
-  "klatre": "Børnene klatrer i det store træ.",
-  "hoppe": "Frøen hopper fra et blad til det andet.",
-  "styrte": "Han styrtede på cyklen på brostenene.",
-  "lande": "Flyet lander klokken ni i aften.",
-  "stå op": "Jeg står op klokken seks hver morgen.",
-  "sætte sig": "Sæt dig her, stolen er fri.",
-  "vaske": "Husk at vaske hænderne før maden.",
-  "tørre": "Han tørrer tallerkenerne med et viskestykke.",
-  "stryge": "Hun stryger hans skjorte hver morgen.",
-  "rense": "Vi renser tæppet efter festen.",
-  "feje": "Han fejer gulvet i køkkenet.",
-  "rydde": "Skal vi rydde op efter middagen?",
-  "ordne": "Jeg ordner problemet i morgen tidlig.",
-  "reparere": "Værkstedet reparerer min bil i dag.",
-  "klæde på": "Børnene klæder sig på før skolen.",
-  "skrælle": "Skræl kartoflerne, inden vi koger dem.",
-  "koge": "Vi koger spaghetti i ti minutter.",
-  "stege": "Far steger bacon på panden.",
-  "bage": "Vi bager julekager i december.",
-  "smage": "Smag på suppen, er der salt nok?",
-  "dufte": "Blomsterne dufter dejligt i haven.",
-  "lugte": "Jeg kan lugte frisk kaffe fra køkkenet.",
-  "gnide": "Hun gnider hænderne sammen i kulden.",
-  "ryste": "Ryst dåsen, før du åbner den.",
-  "dreje": "Drej til højre ved det næste lys.",
-  "svinge": "Buskene svinger i vinden i dag.",
-  "bøje": "Du kan bøje papiret på midten.",
-  "vippe": "Han vipper let på stolen, mens han tænker.",
-  "træffe": "Vi træffer en beslutning på mødet.",
-  "støde": "Han stødte foden på et skilt i mørket.",
-  "ramme": "Bolden ramte vinduet med et brag.",
-  "adskille": "Vi adskiller affaldet i forskellige beholdere.",
-  "samle": "Børnene samler skaller på stranden.",
-  "rumme": "Køleskabet rummer ikke flere flasker.",
-  "pakke": "Hun pakker kufferterne til ferien.",
-  "folde": "Fold hvidt papir om til et brev.",
-  "binde": "Bind snørebåndene, før du løber.",
-  "knuse": "Han knuste det tomme glas i skraldespanden.",
-  "skære": "Skær brødet i tynde skiver.",
-  "brække": "Han brækkede armen på fodboldbanen.",
-  "knække": "Knæk chokoladen i små bidder.",
-  "bukke": "Skuespilleren bukkede efter stykket.",
-  "takke": "Jeg vil takke jer alle for hjælpen.",
-  "beklage": "Jeg beklager forsinkelsen på toget.",
-  "undskylde": "Undskyld, jeg kommer lidt for sent.",
-  "hilse": "Vi hilser på naboerne hver morgen.",
-  "skynde": "Skynd dig, bussen går om to minutter!",
-  "trænge": "Vi trænger til en pause efter den lange dag.",
-  "skjule": "Han skjuler gaven i skabet.",
-  "opdage": "Børnene opdagede en hule i skoven.",
-  "opfinde": "Hvem opfandt telefonen?",
-  "udvikle": "Firmaet udvikler en ny app til skoler.",
-  "forbedre": "Vi vil forbedre resultatet næste år.",
-  "opleve": "De oplever meget på rejsen sydpå.",
-  "ske": "Der sker tit sjove ting i den lille by.",
-  "foregå": "Filmens historie foregår i gamle dage.",
-  "afhænge": "Det afhænger af vejret, om vi tager af sted.",
-  "ødelægge": "Pas på, du må ikke ødelægge mine bøger!",
-  "svare": "Jeg svarer altid på beskeder inden for en time.",
-  "lytte": "Hun lytter til musik, når hun løber.",
-  "råbe": "Man skal ikke råbe indeni.",
-  "hviske": "De hvisker i biblioteket for at være stille.",
-  "bemærke": "Jeg bemærkede straks den nye frisure.",
-  "mærke": "Mærk forskellen på papiret, det er blødt.",
-  "udtrykke": "Han udtrykker sine meninger højt på mødet.",
-  "oversætte": "Hun oversætter bogen fra tysk til dansk.",
-  "stave": "Kan du stave dit navn for mig?",
-  "udtale": "Han udtaler de danske ord rigtigt nu.",
-  "rose": "Læreren roser hendes flotte arbejde.",
-  "kritisere": "Kritikeren kritiserer den nye film hårdt.",
-  "advare": "Jeg vil advare dig mod det stærke vejr.",
-  "bekræfte": "Kan du bekræfte tiden for mødet?",
-  "benægte": "Han benægter, at han brød vasen.",
-  "lyve": "Børn lyver ofte, når de er bange.",
-  "snyde": "Det er unfair at snyde i spillet.",
-  "narre": "Han narrede mig til at købe en dyr billet.",
-  "overtale": "De overtalte mig til at deltage i løbet.",
-  "overbevise": "Hun overbeviste mig om, at planen var god.",
-  "foreslå": "Jeg foreslår, at vi tager taxaen hjem.",
-  "beslutte": "Regeringen beslutter nye regler for skoler.",
-  "afgøre": "Dommeren afgør, hvem der vandt kampen.",
-  "forhandle": "Fagforeningen forhandler om højere løn.",
-  "aftale": "Vi aftaler at mødes klokken syv i morgen.",
-  "meddele": "Direktøren meddeler, at firmaet lukker tidligere i dag.",
-  "stemme": "Alle voksne i Danmark kan stemme til valget.",
-  "forestille sig": "Kan du forestille dig at bo på Island?",
-  "forvente": "Vi forventer mange gæster til festen i aften.",
-  "håbe": "Jeg håber, at det bliver solrigt i weekenden.",
-  "frygte": "Barnet frykter mørket i sit nye værelse.",
-  "bekymre": "Forældrene bekymrer sig om den lange rejse.",
-  "tvivle": "Han tvivler på, at regnestykket er korrekt.",
-  "mistænke": "Politiet mistænker manden for tyveriet.",
-  "acceptere": "Hun accepterer endelig tilbuddet fra chefen.",
-  "nægte": "Hunden nægter at spise sin torv.",
-  "tillade": "Skolen tillader ikke mobiltelefoner i klassen.",
-  "forbyde": "Byen forbyder at ryge i parken.",
-  "tvinge": "Man kan ikke tvinge et barn til at spise.",
-  "friste": "Kan jeg friste dig med en kop kaffe?",
-  "tiltrække": "Den nye bydel tiltrækker mange unge familier.",
-  "indse": "Jeg indser nu, at jeg tog fejl.",
-  "savne": "Hun savner sin bedstemor, som bor i Norge.",
-  "nyde": "De nyder solen på terrassen i weekenden.",
-  "beundre": "Han beundrer sin storesøsters tapperhed.",
-  "respektere": "Vi respekterer hinandens forskellige meninger.",
-  "stole på": "Du kan altid stole på min bror.",
-  "misunde": "Hun misunner sin ven den nye cykel.",
-  "glæde sig": "Børnene glæder sig til julen.",
-  "more sig": "De morer sig på legeplinsen i timevis.",
-  "kede sig": "Jeg keder mig på dette kedelige møde.",
-  "hade": "Ingen hade mad like hunden Betty.",
-  "ærgre sig": "Han ærgre sig over at have glemt sine nøgler.",
-  "vænne sig til": "Det tager tid at vænne sig til det kolde klima.",
-  "bade": "Vi bader i havet hver sommer.",
-  "børste": "Børnene børster tænder hver morgen.",
-  "kamme": "Hun kammer sit hår foran spejlet.",
-  "barbere": "Far barberer sig om søndagen.",
-  "sminke": "Hun sminke sig kun til fester.",
-  "klippe": "Frisøren klipper hans hår kort.",
-  "støvsuge": "Jeg støvsuger stuen hver lørdag.",
-  "hænge": "Jakken hænger på knagen ved døren.",
-  "lægge sig": "Barnet lægger sig kl. otte hver aften.",
-  "passe på": "Kan du passe på min hund i weekenden?",
-  "ride": "Hun rider på ponyen hver lørdag.",
-  "sejle": "De sejler til Sverige i deres lille båd.",
-  "regne": "Det regner ofte i det danske efterår.",
-  "sne": "Det sneer sjældent så tidligt på året.",
-  "blæse": "Vinden blæser stærkt ved kysten i dag.",
-  "skinne": "Solen skinner gennem vinduet om morgenen.",
-  "fryse": "Vandet fryser til is om vinteren.",
-  "smelte": "Snemanden smelter i den varme sol.",
-  "brænde": "Vi brænder brænde i pejsen om vinteren.",
-  "lyse": "Stearinlysene lyser op i det mørke rum.",
-  "tjene": "Han tjener mange penge på det nye job.",
-  "spare": "Børnene sparer op til en ny cykel.",
-  "låne": "Må jeg låne din pen til lektierne?",
-  "skylde": "Jeg skylder min ven tyve kroner.",
-  "hæve": "Han hæver penge i minibanken ved banken.",
-  "leje": "Vi lejer en hytte i-Norge til vinterferien.",
-  "udleje": "De udlejer deres sommerhus om sommeren.",
-  "investere": "Han investerer en del af sin løn i aktier.",
-  "ansætte": "Virksomheden ansætter nye programmører hvert år.",
-  "afskedige": "Firmaet afskedigede tre medarbejdere i sidste måned.",
-  "sige op": "Hun siger op for at rejse rundt i verden.",
-  "strejke": "Buschaufførerne strejker for bedre arbejdsvilkår.",
-  "producere": "Fabrikken producerer tusind cykler om ugen.",
-  "fremstille": "De fremstiller møbler af gammelt træ.",
-  "teste": "Skolen tester elevernes niveau hvert forår.",
-  "kontrollere": "Kontrollér altid billetten, før du stiger på.",
-  "undersøge": "Lægen undersøger patientensonde grundigt.",
-  "måle": "Termometeret måler temperaturen præcist.",
-  "veje": "Sælgeren vejer frugten på vægten.",
-  "tælle": "Børnene tæller til ti på dansk.",
-  "beregne": "Vi beregner prisen på den nye plane.",
-  "kopiere": "Du må ikke kopiere mine lektier!",
-  "udskrive": "Hun udskriver rapporten før mødet.",
-  "organisere": "De organiserer en stor fest til nytår.",
-  "planlægge": "Vi planlægger sommerferien allerede i januar.",
-  "arrangere": "Skolen arrangerer en Musical i maj.",
-  "deltage": "Alle børn deltager i fodboldturneringen.",
-  "øve": "Hun øver sig på klaverspillet hver dag.",
-  "gentage": "Læreren gentager instruktionerne en gang til.",
-  "notere": "Jeg noterer den nye adresse i min telefon.",
-  "sammenligne": "Sammenlign priserne i de to butikker.",
-  "kramme": "Bedstemor krammer alle børnene, når de kommer.",
-  "bløde": "Blodet bløder lidt fra det lille sår.",
-  "skade": "Pas på, du kan skade dig på det våde gulv.",
-  "hele": Såret heeler langsomt på armen.",
-  "helbrede": "Lægen helbreder infektionen med antibiotika.",
-  "behandle": "Behandlingen behandler smerten godt.",
-  "hoste": "Han hoster hele natten, når han er syg.",
-  "nysse": "Pas på, du kan nysende spredé bakterier.",
-  "gabe": "Han gabar træt i mødet i dag.",
-  "nikke": "Hun nikker ja til forslaget.",
-  "gyse": "Barnet gyser, når det ser det mørke skyggebillede.",
-  "svede": "Atleter svede meget under løbeturen.",
-  "arrestere": "Politiet arresterer tyven i går aftes.",
-  "straffe": "Læreren straffer eleverne, der snyder.",
-  "sagsøge": "Han sagsøger naboerne for den høje Musik.",
-  "erklære": "Præsidenten erklære krig mod nabolandet.",
-  "underskrive": "Du skal underskrive kontrakten her nederst.",
-  "bede": "Vi beder til Gud hver aften.",
-  "vare": "Mødet vil vare i cirka to timer.",
-  "udsætte": "Vi udsætter festen til næste måned.",
-  "gennemføre": "Holdet gennemførte det lange løb på trods af regn.",
-  "gennemgå": "Læreren gennemgår kapitel fem i dag.",
-  "udføre": "Bygningerne udfører de planlagte arbejder.",
-  "udfordre": "Den vanskelige opgave udfordre ham intellektuelt.",
-  "udnytte": "Man skal udnytte solskin, når man bor i Danmark.",
-  "udvide": "Firmaet udvider deres forretning til Sverige.",
-  "indføre": "Skolen indfører nye regler om mobiltelefoner.",
-  "genbruge": "Vi genbruger glas og papir derhjemme.",
-  "reducere": "Byen reducerer antallet af biler i centrum.",
-  "forhindre": "Regnen forhindrede os i at tage på picnic.",
-  "omfatte": "Prisen omfatter både frokost og transport.",
-  "lyde": "Musikken lyder høj fra festen naboerne holder.",
-  "ligne": "Han ligner sin far meget, når han smiler.",
-  "virke": "Det nye printer virker ikke særlig godt.",
-  "fungere": "Remote'en fungerer igen efter, batteriet blev udskiftet.",
-  "optræde": "Båndet optræder til sommerfesten i byparken.",
-  "forekomme": "Det forekommer mig mærkeligt, at han ikke svarede.",
-  "holde op": "Han vil holde op med at ryge i nytår.",
-  "holde ud": "Vi kan ikke holde ud den høje larm længere.",
-  "dukke op": "Hun dukkede op til festen to timer for sent.",
-  "tilmelde": "Mange har tilmeldt sig kurset i dansk grammatik.",
-  "grave": "Hunden graver et hul i haven.",
-  "plante": "Vi planter nye blomster i drivhuset.",
-  "høste": "Bønderne høster kornet i august.",
-  "vande": "Glem ikke at vande planterne, når vi er på ferie.",
-  "måtte": "Han måtte tage bussen, da bilen brød sammen.",
-  "burde": "Du burde tage en jakke med, det er koldt.",
-  "turde": "Barnet tør ikke lave et spring fra springbrættet.",
-  "afbryde": "Man skal ikke afbryde andre, når de taler.",
-  "afgive": "Soldaterne afgav deres våben efter krigen.",
-  "aflyse": "Koncerten blev aflyst på grund af sygdom.",
-  "afløse": "Den nye direktør afløser den gamle i næste måned.",
-  "afskaffe": "Regeringen afskaffer den gamle skattelov.",
-  "anbefale": "Kan du anbefale en god restaurant i byen?",
-  "anbringe": "Hun anbringer billederne på væggen symmetrisk.",
-  "ane": "Jeg aner ikke, hvad han taler om.",
-  "anerkende": "Chefen anerkendte hendes hårde arbejde.",
-  "angive": "Skiltet angiver hastighedsgrænsen på vejen.",
-  "angå": "Denne sag angår alle medarbejdere i firmaet.",
-  "anholde": "Politiet anholdt manden tidligt i morges.",
-  "ankomme": "Toget ankommer til København klokken halv tolv.",
-  "anmelde": "Hun vil anmelde tyveriet til politiet i morgen.",
-  "anse": "Mange anser ham for at være den bedste kok i byen.",
-  "banke": "Man skal banke på døren, inden man kommer ind.",
-  "befinde": "Hotellet befinder sig i centrum af byen.",
-  "begrænse": "Byen begrænser antallet af parkeringspladser.",
-  "begå": "Han begik en fejl i regnskabet i sidste måned.",
-  "beholde": "Jeg vil beholde denne gamle bog fra min far.",
-  "benytte": "Benyt lejligheden til at spørge om noget.",
-  "beskytte": "Solencremen beskytter huden mod solens stråler.",
-  "bestemme": "Forældrene bestemmer, hvornår børnene skal i seng.",
-  "bestille": "Jeg bestiller bordet til otte personer til fredag.",
-  "besætte": "Alle pladserne var besat til koncerten.",
-  "bevare": "Det er svært at bevare roen i trafikken.",
-  "bevise": "Han kunne bevise sin uskyld med videoen.",
-  "bevæge sig": "Ørnen bevæger sig majestætisk gennem luften.",
-  "bide": "Hunden bid i min hånd, da jeg gav den mad.",
-  "bidrage": "Alle kan bidrage med ideer til festen.",
-  "blande": "Bland melet og sukkeret i skålen.",
-  "brede sig": "Nyheden bredte sig hurtigt i den lille by.",
-  "bringe": "Kan du bringe kagen til festen i aften?",
-  "bytte": "Skal vi bytte pladser, så du kan se skærmen?",
-  "citere": "Forfatteren citerer ofte gamle filosoffer.",
-  "danne": "Fuglene danner en skæv kile på himlen.",
-  "dominere": "Det store firma dominerer det lokale marked.",
-  "drage": "Museets udstilling drager mange besøgende til.",
-  "drive": "De driver en lille café ved havnen.",
-  "drøfte": "Bestyrelsen drøfter det nye budget i dag.",
-  "drømme": "Han drømmer om at blive pilot en dag.",
-  "dække": "Tæppet dækker hele gulvet i stuen.",
-  "dømme": "Dommeren dømmer manden til to års fængsel.",
-  "efterlade": "Han efterlod sit telefonnummer på sedlen.",
-  "eksistere": "Enheder eksisterer ikke uden et konkret formål.",
-  "ende": "Festen ender altid med dans til kl. to.",
-  "erkende": "Han erkendte til sidst, at han havde taget fejl.",
-  "erstatte": "Vi erstatter de gamle maskiner med nye.",
-  "fastholde": "Hun fastholder sin mening trods kritik.",
-  "fastslå": "Rapporten fastslår, at kvaliteten er for lav.",
-  "fastsætte": "Bestyrelsen fastsætter de nye priser fra januar.",
-  "fatte": "Jeg fatter ikke, hvorfor han sagde det.",
-  "fejre": "Vi fejrer julen hos mine forældre i år.",
-  "fjerne": "Kan du fjerne snavset fra vinduerne?",
-  "flytte": "De flytter til Aarhus næste måned.",
-  "fodre": "Bondens fodrer køerne hver morgen.",
-  "forberede": "Hun forbereder sig grundigt til eksamen.",
-  "forbinde": "Broen forbinder de to deler af byen.",
-  "forblive": "De forbliver venner, selv efter skolen.",
-  "fordele": "Læreren fordeler opgaverne mellem grupperne.",
-  "forelske sig": "Han forelskede sig i hende ved første blik.",
-  "forene": "Olumpen forener mennesker fra hele verden.",
-  "fortage sig": "Han fortog sig hurtigt, da han indså fejlen.",
-  "foretrække": "Jeg foretrækker te frem for kaffe om aftenen.",
-  "forholde sig": "Hvordan vil du forholde dig til den nye regel?",
-  "forlade": "De forlader huset klokken otte hver morgen.",
-  "forlange": "Sælgeren forlanger en høj pris for maleriet.",
-  "formulere": "Han formulerer sine tanker klart og præcist.",
-  "bryde": "Bemærk hvordan du bryder brødet ved bordet.",
-  "kræve": "Jobbet kræver mange timers arbejde hver uge.",
-  "kunne lide": "Jeg kan lide at gå ture i skoven.",
-  "kæmpe": "De kæmper for at vinde den vigtige kamp.",
-  "hælde": "Hæld mælken forsigtigt i koppen.",
-  "hævde": "Han hævder, at han aldrig har set filmen.",
-  "inddrage": "Skolen vil inddrage eleverne i planlægningen af festen.",
-  "vende": "Han vender blikket mod havet.",
-  "vurdere": "Eksperten vurderer husets pris til to millioner.",
-  "vække": "Barnet vækker sin far klokken seks.",
-  "servere": "Tjeneren serverer kaffen på en lille bakke.",
-  "sikre": "Han sikrer sig, at døren er låst.",
-  "hedde": "Hvad hedder den nye pige i klassen?",
-  "få": "Hun får en gave til sin fødselsdag.",
-  "følge": "Børnene følger læreren hen over gården.",
-  "føre": "Politiet fører den anholdte mand bort.",
-  "handle": "Vi handler ind i supermarkedet hver lørdag.",
-  "gide": "Jeg gider ikke se tv i aften.",
-  "gifte sig": "Parret giftede sig i den gamle kirke.",
-  "glide": "Båden glider stille hen over vandet.",
-  "godkende": "Bestyrelsen godkender det nye budget.",
-  "genere": "Stop, du generer mig, mens jeg taler i telefon.",
-  "misforstå": "Hun misforstod spørgsmålet på prøven.",
-  "minde": "Mind mig om at ringe til bedstemor!",
-  "myrde": "I krimien myrder tjeneren den gamle greve.",
-  "mødes": "Vi mødes på torvet klokken fire.",
-  "nedlægge": "Byen nedlægger den gamle skole i sommer.",
-  "nedsætte": "Butikken nedsætter prisen på vinterjakker.",
-  "nærme sig": "Stormen nærmer sig kysten hurtigt.",
-  "nøjes med": "Vi nøjes med en kop te i aften.",
-  "offentliggøre": "Regeringen offentliggør det nye klimamål.",
-  "omgive": "Skoven omgiver det lille hus på tre sider.",
-  "opbygge": "Firmaet opbygger et godt ry på markedet.",
-  "operere": "Lægen opererer patientens knæ i morgen.",
-  "opfatte": "Hvordan opfatter du hans nye idé?",
-  "opfordre": "Politiet opfordrer folk til at blive hjemme.",
-  "opfylde": "Han opfylder endelig sin drøm om at rejse.",
-  "opføre": "Børnene opfører sig fint på besøg hos bedstemor.",
-  "opgive": "Efter flere forsøg opgav han at finde den.",
-  "ophæve": "Regeringen ophæver den gamle lov i april.",
-  "oplyse": "Lampen oplyser hele rummet.",
-  "opnå": "Hun opnåede sit mål på få måneder.",
-  "oprette": "Du kan oprette en konto på hjemmesiden.",
-  "opstille": "De opstiller et telt på plænen.",
-  "opstå": "Problemer kan opstå, når man mindst venter det.",
-  "optage": "Journalisten optager interviewet med en mikrofon.",
-  "orientere": "Han orienterede teamet om det nye skema.",
-  "ses": "Skal vi ses i byen i weekenden?",
-  "skyde": "Man må ikke skyde fugle i haven.",
-  "skyldes": "Forsinkelsen skyldes det dårlige vejr.",
-  "slippe": "Katten slipper ud, hvis døren står åben.",
-  "smide": "Smid dine gamle aviser i genbrugscontaineren.",
-  "sprede": "Vinden spreder bladene over hele haven.",
-  "springe": "Vi springer ud i vandet fra broen.",
-  "snakke": "De snakker i timevis om gamle dage.",
-  "smitte": "Den forkølede kollega smittede hele kontoret.",
-  "true": "Skyerne truer med regn senere i dag.",
-  "trykke": "Tryk på den røde knap for at starte.",
-  "træde": "Træd forsigtigt på den glatte bro.",
-  "tyde": "Eksperten tyder den gamle tekst i bogen.",
-  "tilføje": "Tilføj lidt salt til suppen.",
-  "tilhøre": "Bogen tilhører biblioteket i byen.",
-  "tilbringe": "Vi tilbringer sommeren ved kysten.",
-  "tilbyde": "Hotellet tilbyder gratis morgenmad.",
-  "vælte": "Vinden væltede det gamle træ i nat.",
-  "lade som om": "Han lader som om, han sover.",
-  "afvise": "Hun afviser ideen uden at overveje den.",
-  "anvende": "Du kan anvende dette værktøj til reparationen.",
-  "formå": "Hun formåede at løse den svære opgave.",
-  "forsinke": "Toget er forsinket i en halv time.",
-  "foretage sig": "Hvad foretager du dig i weekenden?",
-  "forsvare": "Advokaten forsvarer klienten i retten.",
-  "forsvinde": "Mine nøgler forsvinder altid, når jeg trænger til dem.",
-  "fortjene": "Han fortjener en belønning for det hårde arbejde.",
-  "forudsætte": "Denne opgave forudsætter, at man kan tælle til ti.",
-  "forvandle": "Den nye maling forvandlede rummet helt.",
-  "fremgå": "Det fremgår af rapporten, at salget er faldet.",
-  "fremhæve": "Rapporten fremhæver de vigtigste problemer.",
-  "fremlægge": "Direktøren fremlægger planen på mødet i dag.",
-  "fremsætte": "Oppositionen fremsætter forslag til en ny lov.",
-  "fylde": "Vandmelonen fylder meget i køleskabet.",
-  "fyre": "Firmaet måtte fyre to medarbejdere i sidste måned.",
-  "henvende sig": "Du kan henvende dig til skolen med spørgsmål.",
-  "henvise": "Guiden henviser os til et bedre hotel.",
-  "herske": "Kongen herskede over landet i tyve år.",
-  "hindre": "Ingen kan hindre mig i at nå mit mål.",
-  "indgå": "De to firmaer indgår en aftale om samarbejde.",
-  "indlede": "Læreren indleder timen med en lille quiz.",
-  "indrette": "Vi indretter den nye lejlighed sammen.",
-  "indrømme": "Han måtte indrømme, at han tog fejl.",
-  "indstille": "Bestyrelsen indstiller ham som ny direktør.",
-  "indtage": "Børnene indtager deres pladser i klassen.",
-  "installere": "Teknikeren installerer det nye wifi i dag.",
-  "inspirere": "Hendes billeder inspirerer unge kunstnere.",
-  "interessere": "Historien interesserer hele klassen meget.",
-  "invitere": "Vi inviterer naboerne til julefrokost.",
-  "irritere": "Hendes hoste irriterede mig under filmen.",
-  "kigge": "Børnene kigger ud af vinduet på regnen.",
-  "klare": "Han klarer opgaven uden hjælp.",
-  "kombinere": "Vi kombinerer toget og cyklen på turen.",
-  "kommentere": "Læserne kommenterer artiklen på nettet.",
-  "koncentrere sig": "Koncentrer dig om lektierne i tyve minutter.",
-  "konstatere": "Lægen konstaterede, at alt var fint.",
-  "kontakte": "Ring, hvis du vil kontakte skolens kontor.",
-  "koste": "Billetten koster fyrre kroner.",
-  "le": "Hun ler af sin egen vits.",
-  "lede": "Vi leder efter en restaurant med vegetarisk mad.",
-  "lege": "Børnene leger gemmeleg i haven.",
-  "lette": "Ballonen letter langsomt fra jorden.",
-  "levere": "Postbudet leverer pakker hver formiddag.",
-  "lykkes": "Det lykkes hende at bestå prøven.",
-  "løse": "Han løser den svære ligning på få minutter.",
-  "medføre": "Stormen medfører forsinkelser på togene.",
-  "medvirke": "Mange lokale kunstnere medvirker i showet.",
-  "melde": "Hun melder sig til fodboldklubben.",
-  "overføre": "Jeg overfører pengene til din konto i dag.",
-  "overholde": "Alle skal overholde færdselsreglerne.",
-  "overraske": "Vi overrasker mormor med kage og blomster.",
-  "overveje": "Du bør overveje det tilbud grundigt.",
-  "pege": "Guiden peger på det gamle tårn.",
-  "placere": "Placer blomsterne et lyst sted.",
-  "pleje": "Sygeplejersken plejer patienterne om natten.",
-  "presse": "Lederen presser teamet til at levere hurtigere.",
-  "præge": "Barndomsoplevelser præger os hele livet.",
-  "præsentere": "Salgschefen præsenterer de nye tal i dag.",
-  "prøve": "Vil du prøve den nye kage?",
-  "pudse": "Han pudser sølvbestikket til juleaften.",
-  "påvirke": "Vejret påvirker mit humør.",
-  "reagere": "Katten reagerer straks på lyden af en dåseåbner.",
-  "pjække": "De to drenge pjækker for at bade i søen.",
-  "registrere": "Du skal registrere dig ved indgangen.",
-  "repræsentere": "Ambassadøren repræsenterer sit land i FN.",
-  "rette": "Læreren retter prøverne i aften.",
-  "ringe": "Jeg ringer til dig, når jeg ankommer.",
-  "risikere": "Du risikerer en bøde, hvis du parkerer forkert.",
-  "rive": "Børnene river papiret i små stykker.",
-  "rulle": "De ruller sne til en snemand.",
-  "rykke": "Han rykker stolen lidt nærmere bordet.",
-  "række": "Kan du række mig saltet?",
-  "råde": "Lægen råder patienten til at hvile sig.",
-  "satse": "Vi satser alt på, at vejret bliver godt.",
-  "skaffe": "Kan du skaffe billetter til koncerten?",
-  "skrige": "Fuglen skriger højt fra taget.",
-  "skræmme": "Tordenvejr skræmmer den lille hvalp.",
-  "skuffe": "Du må ikke skuffe dine venner igen.",
-  "stamme": "Traditionen stammer fra vikingetiden.",
-  "standse": "Politiet standser bilen for en kontrol.",
-  "stikke": "Pas på, bien kan stikke.",
-  "stikke af": "Hunden stikkede af, da porten stod åben.",
-  "stille": "Journalisten stiller spørgsmål til borgmesteren.",
-  "strække": "Stræk dine arme ud over hovedet.",
-  "studere": "Hun studerer jura på universitetet i København.",
-  "styre": "Kaptajnen styrer skibet gennem bølgerne.",
-  "styrke": "Den nye træning styrker hans muskler.",
-  "støde på": "Man støder ofte på særlige ord i gamle bøger.",
-  "støtte": "Vennerne støtter hende i den svære tid.",
-  "svigte": "Venner svigter ikke hinanden i svære tider.",
-  "sy": "Bedstemor syer et tæppe af gamle stumper.",
-  "sænke": "Virksomheden sænker priserne i julen.",
-  "søge": "Hun søger et nyt job i Aarhus.",
-  "sørge for": "Far sørger for, at alle børnene kommer hjem.",
-  "tage hjem": "Vi tager hjem, efter fyrværkeriet er slut.",
-  "trænge ind": "Tyvene trænger ind gennem det åbne vindue.",
-  "tømme": "Tøm skraldespanden, før du går.",
-  "tåle": "Jeg tåler ikke stærk krydret mad.",
-  "udarbejde": "Advokaten udarbejder kontrakten i dag.",
-  "udbrede": "Branden udbredte røg gennem hele huset.",
-  "uddanne": "Skolen uddanner nye sygeplejersker hvert år.",
-  "udelukke": "Politiet udelukker ikke nogen mistanke.",
-  "udgive": "Forlaget udgiver den nye bog i april.",
-  "udkomme": "Den nye roman udkommer i foråret.",
-  "udlevere": "Biblioteket udleverer bøgerne gratis til skoler.",
-  "udløse": "Nyheden udløste stor debat i aviserne.",
-  "udstyre": "Firmaet udstyrer kontoret med nye skærme.",
-  "underholde": "Klovnene underholder børnene på festivalen.",
-  "understrege": "Rapporten understreger vigtigheden af ren luft.",
-  "undgå": "Undgå at gå på isen i det tidlige forår.",
-  "undre sig": "Jeg undrer mig over, hvorfor bussen ikke kom.",
-  "vaccinere": "Lægen vaccinerer børnene mod mæslinger.",
-  "variere": "Menuen varierer fra uge til uge.",
-  "vedtage": "Byrådet vedtager det nye budget i dag.",
-  "yde": "Kommunen yder støtte til udsatte familier.",
-  "øge": "Firmaet vil øge produktionen næste år."
-};
-HINTS["be" + "gra" + "ve"] = "Hunden begraver sit tyggeben i haven.";
-HINTS["inde" + "bære"] = "Det indebærer, at vi skal starte tidligere.";
-
 const KEY = "dkVerbs200";
 
 const $ = id => document.getElementById(id);
@@ -1459,13 +875,13 @@ const homeEl = $("home"), studyEl = $("study"),
       frontLang = $("frontLang"), backLang = $("backLang"),
       frontWord = $("frontWord"), backWord = $("backWord"),
       cEl = $("cCount"), wEl = $("wCount"),
-      doneEl = $("done"),
-      hintBtn = $("btnHint"), sentenceEl = $("sentence");
+      doneEl = $("done");
 
-let mode = "da-en";
+let mode = "da-en";   // "da-en" or "en-da"
 let deck = [], correct = 0, wrong = [], idx = 0, flipped = false;
-let history = [];
+let history = [];     // undo stack: {i, good} for each judgment
 
+/* NORMAL MODE: shuffled deck. Modals first only on the very first run ever. */
 const MODAL_NAMES = ["ville", "skulle", "kunne", "måtte", "burde", "turde", "behøve", "lade"];
 
 function shuffle(indices) {
@@ -1480,6 +896,7 @@ function shuffle(indices) {
 function buildFreshDeck() {
   const all = ALL.map((_, i) => i);
   if (!localStorage.getItem(KEY)) {
+    // Truly first run: modal verbs in teaching order, then everything else shuffled.
     const modalIdx = MODAL_NAMES
       .map(n => ALL.findIndex(v => v.da === n))
       .filter(i => i >= 0);
@@ -1539,6 +956,7 @@ function flip() {
   card.classList.toggle("flipped", flipped);
 }
 
+/* Switch to next card instantly: no rotation animation. */
 function snapToFront() {
   card.classList.add("noanim");
   card.classList.remove("flipped");
@@ -1547,6 +965,7 @@ function snapToFront() {
   flipped = false;
 }
 
+/* Score directly: flipping is optional — correct/wrong always advances. */
 function mark(good) {
   if (idx >= deck.length) return;
   const c = deck[idx];
@@ -1557,9 +976,10 @@ function mark(good) {
   save(); render();
 }
 
+/* Undo the last judgment: restore the card, counters, and piles. */
 function undoLast() {
   if (!history.length) return;
-  if (idx >= deck.length) { doneEl.classList.add("hidden"); }
+  if (idx >= deck.length) { doneEl.classList.add("hidden"); } // leave finish overlay
   const last = history.pop();
   if (last.good) { correct = Math.max(0, correct - 1); }
   else {
@@ -1590,17 +1010,6 @@ function render() {
   }
   cEl.innerHTML = "&#10003; " + correct;
   wEl.innerHTML = "&#10007; " + wrong.length;
-  sentenceEl.classList.add("hidden");
-  sentenceEl.textContent = "";
-  hintBtn.classList.toggle("hidden", !HINTS[v.da]);
-}
-
-function showHintSentence() {
-  if (idx >= deck.length) return;
-  const s = HINTS[ALL[deck[idx]].da];
-  if (!s) return;
-  sentenceEl.textContent = "\uD83D\uDCA6  " + s;
-  sentenceEl.classList.remove("hidden");
 }
 
 function showDone() {
@@ -1624,9 +1033,11 @@ function showDone() {
   save();
 }
 
+/* ---- wiring: home ---- */
 $("pickDaEn").addEventListener("click", () => startWith("da-en"));
 $("pickEnDa").addEventListener("click", () => startWith("en-da"));
 
+/* ---- wiring: study ---- */
 scene.addEventListener("click", flip);
 $("btnFlip").addEventListener("click", flip);
 $("btnCorrect").addEventListener("click", () => mark(true));
@@ -1634,7 +1045,6 @@ $("btnWrong").addEventListener("click", () => mark(false));
 $("btnBack").addEventListener("click", undoLast);
 $("btnHome").addEventListener("click", showHome);
 $("btnHomeFromDone").addEventListener("click", showHome);
-$("btnHint").addEventListener("click", showHintSentence);
 $("btnReset").addEventListener("click", () => {
   if (confirm("Restart this deck with all " + ALL.length + " cards (shuffled)?")) restartDeck();
 });
@@ -1651,14 +1061,15 @@ document.addEventListener("keydown", e => {
   if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
   else if (e.key === "1" || e.key === "ArrowRight") { e.preventDefault(); mark(true); }
   else if (e.key === "2" || e.key === "ArrowLeft") { e.preventDefault(); mark(false); }
-  else if (e.key === "3" || e.key === "h" || e.key === "H") { e.preventDefault(); showHintSentence(); }
   else if (e.key === "Backspace") { e.preventDefault(); undoLast(); }
 });
 
+/* ---- offline: ask the browser to protect saved data from eviction ---- */
 if (navigator.storage && navigator.storage.persist) {
   navigator.storage.persist().catch(() => {});
 }
 
+/* ---- init ---- */
 $("count").textContent = ALL.length + " cards";
 showHome();
 </script>
